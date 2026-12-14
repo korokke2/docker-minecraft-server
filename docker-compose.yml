@@ -9,7 +9,9 @@ services:
       - "19132:19132"
     environment:
       EULA: "TRUE"
-      TYPE: "ARCLIGHT"
+      TYPE: "CUSTOM"
+      CUSTOM_SERVER: "https://files.hypertention.cn/v1/objects/fa308e56b2d642eb160630e6bf041\
+        69c552f47fa"
       VERSION: "1.21.1"
       ARCLIGHT_TYPE: "fabric"
       MEMORY: "4096M"
