@@ -5,7 +5,6 @@
     "AmbientSounds",
     "amecs",
     "Animation_Overhaul",
-    "appleskin",
     "auudio",
     "axolotlbuckets",
     "BadOptimizations",
@@ -28,7 +27,6 @@
     "compass-coords",
     "colorwheel",
     "connectedness",
-    "connector",
     "continuity",
     "controlling",
     "craftpresence",
@@ -50,14 +48,14 @@
     "fancymenu",
     "fast-ip-ping",
     "fastquit",
-    "FauxCustomEntityData",
     "feytweaks",
-    "figura",
+    "/(^|/)figura-/",
     "ForgeConfigScreens",
     "GeckoLibIrisCompat",
     "gpumemleakfix",
     "Highlighter",
     "ImmediatelyFast",
+    "immersivedamageindicators",
     "indium",
     "inventory-profiles-next",
     "iris",
@@ -107,7 +105,7 @@
     "Zoomify",
     "zume"
   ],
-  "globalForceIncludes": [],
+  "globalForceIncludes": ["/(^|/)simplytooltips-/", "/(^|/)s-lib-/"],
   "modpacks": {
     "cobbleverse": {
       "excludes": [

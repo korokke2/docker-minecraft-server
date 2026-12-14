@@ -7,6 +7,8 @@
 : "${OVERRIDE_SERVER_PROPERTIES:=true}"
 : "${SKIP_SERVER_PROPERTIES:=false}"
 : "${ENABLE_WHITELIST:=}"
+: "${SERVER_PORT:=25565}"
+export SERVER_PORT
 
 function customizeServerProps {
   local firstSetup=$1
@@ -103,6 +105,12 @@ function customizeServerProps {
         exit 1
         ;;
     esac
+  fi
+
+  # Players' clients download the resource pack themselves, so a file in the container won't work
+  if [[ ${RESOURCE_PACK:-} ]] && ! [[ ${RESOURCE_PACK} =~ ^https?:// ]]; then
+    logWarning "RESOURCE_PACK is set to '${RESOURCE_PACK}', which is not an http(s) URL."
+    logWarning "         Players download the resource pack from that URL, so a file in the container or /data won't work."
   fi
 
   setPropertiesArgs=(

@@ -18,7 +18,7 @@ The desired modpack project is specified with the `MODRINTH_MODPACK` environment
 
 - A custom URL of a hosted [mrpack file](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack)
 
-- The container path to a local [mrpack file](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack)
+- The container path to a local [mrpack file](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack). The file name **must have the `.mrpack` extension** in order to be correctly detected as a local file.
 
 ## Modpack version
 
@@ -33,6 +33,22 @@ The selected version can also be narrowed to a particular mod loader by setting 
 Instead of auto resolving, a specific version of modpack file can be specified by passing the version's page URL to `MODRINTH_MODPACK`, such as <https://modrinth.com/modpack/cobblemon-fabric/version/1.3.2> or by setting `MODRINTH_VERSION` to the version ID or number located in the Metadata section, as shown here
 
 ![](../../img/modrinth-version-id.drawio.png)
+
+Instead of pinning one version, `MODRINTH_VERSION` can be a pattern with `*` wildcards, such as `1.*` or `1.8.*`. Each `*` matches any sequence of characters, and the pattern needs to match the whole version number or name.
+
+With a pattern, the newest matching version is selected on each startup, so the server follows new releases within the version line. For example, `1.*` resolves to the newest `1.x` release and stays on it even after the modpack publishes `2.0`.
+
+!!! example
+
+    In a Compose file
+    ```yaml
+      environment:
+        MODPACK_PLATFORM: MODRINTH
+        MODRINTH_MODPACK: cobblemon-fabric
+        MODRINTH_VERSION: "1.8.*"
+    ```
+
+`VERSION`, `MODRINTH_LOADER`, and `MODRINTH_MODPACK_VERSION_TYPE` still apply, so the newest matching version is picked for the requested Minecraft version, mod loader, and version type. If nothing is left to pick, such as when the pattern only matches beta versions while releases are requested, the container exits with an error before downloading the modpack.
 
 ## Ignore missing files
 
@@ -50,7 +66,7 @@ Some mods, such as [MCInstance Loader](https://modrinth.com/mod/mcinstance-loade
 
 ## Excluding files
 
-To exclude client mods that are incorrectly declared by the modpack as server-compatible, set `MODRINTH_EXCLUDE_FILES` to a comma or newline delimited list of partial file names to exclude. You may need to set `MODRINTH_FORCE_SYNCHRONIZE` to "true" while iterating on a compatible set of mods to use.
+To exclude client mods that are incorrectly declared by the modpack as server-compatible, set `MODRINTH_EXCLUDE_FILES` to a comma or newline delimited list of file name matchers. Each entry is a case-insensitive substring of the file path, or a regular expression if surrounded with `/` (same convention as [`CF_FILENAME_MATCHER`](auto-curseforge.md#pinning-modpack-and-mod-loader-versions)). You may need to set `MODRINTH_FORCE_SYNCHRONIZE` to "true" while iterating on a compatible set of mods to use.
 
 !!! example
 
@@ -64,7 +80,7 @@ To exclude client mods that are incorrectly declared by the modpack as server-co
 
 ## Force-include files
 
-To force include client mods, set `MODRINTH_FORCE_INCLUDE_FILES` to a comma or newline delimited list of partial file names. You may need to set `MODRINTH_FORCE_SYNCHRONIZE` to "true" while iterating on a compatible set of mods to use.
+To force include client mods, set `MODRINTH_FORCE_INCLUDE_FILES` to a comma or newline delimited list of file name matchers using the same substring or `/regex/` rules as `MODRINTH_EXCLUDE_FILES`. You may need to set `MODRINTH_FORCE_SYNCHRONIZE` to "true" while iterating on a compatible set of mods to use.
 
 !!! example
 
