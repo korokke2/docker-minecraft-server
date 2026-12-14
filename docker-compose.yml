@@ -22,20 +22,20 @@ services:
         korokke22620
         .korokke22620
       MODRINTH_PROJECTS: |
-        https://modrinth.com/project/P7dR8mSH
-        https://modrinth.com/project/swbUV1cr
-        https://modrinth.com/project/TQTTVgYE
-        https://modrinth.com/project/fALzjamp
-        https://modrinth.com/project/hXiIvTyT
-        https://modrinth.com/project/Ha28R6CL
-        https://modrinth.com/project/XWKWAzd8
-        https://modrinth.com/project/Vebnzrzj
-        https://modrinth.com/project/nfGCP9fk
-        https://modrinth.com/project/CJ1sB5q4
-        https://modrinth.com/project/ijC5dDkD
-        https://modrinth.com/project/qCvSZ8ra
-        https://modrinth.com/project/l6YH9Als
-        https://modrinth.com/project/QwSv27Dm
+        P7dR8mSH
+        swbUV1cr
+        TQTTVgYE
+        fALzjamp
+        hXiIvTyT
+        Ha28R6CL
+        XWKWAzd8
+        Vebnzrzj
+        nfGCP9fk
+        CJ1sB5q4
+        ijC5dDkD
+        qCvSZ8ra
+        l6YH9Als
+        QwSv27Dm
       MODRINTH_DOWNLOAD_DEPENDENCIES: "required"
       ANNOUNCE_PLAYER_ACHIEVEMENTS: "false"
     volumes:
