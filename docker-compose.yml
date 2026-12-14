@@ -21,22 +21,21 @@ services:
       OPS: |-
         korokke22620
         .korokke22620
-      MODRINTH_PROJECTS: |
-        P7dR8mSH
-        swbUV1cr
-        TQTTVgYE
-        fALzjamp
-        hXiIvTyT
-        Ha28R6CL
-        XWKWAzd8
-        Vebnzrzj
-        nfGCP9fk
-        CJ1sB5q4
-        ijC5dDkD
-        qCvSZ8ra
-        l6YH9Als
-        QwSv27Dm
-      MODRINTH_DOWNLOAD_DEPENDENCIES: "required"
-      ANNOUNCE_PLAYER_ACHIEVEMENTS: "false"
+      MODS: |-
+        https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar
+        https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar
+        https://cdn.modrinth.com/data/TQTTVgYE/versions/f2mvlGrg/fabric-carpet-1.21-1.4.147%2Bv240613.jar
+        https://cdn.modrinth.com/data/qCvSZ8ra/versions/DsQNSbT9/ServerReplay-1.2.10%2Bmc1.21.1.jar
+      PLUGINS: |-
+        https://cdn.modrinth.com/data/swbUV1cr/versions/nTnTxZjy/bluemap-5.16-spigot.jar
+        https://cdn.modrinth.com/data/fALzjamp/versions/RVFHfo1D/Chunky-Fabric-1.4.23.jar
+        https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
+        https://cdn.modrinth.com/data/XWKWAzd8/versions/XwGZ4WVN/InventoryRollbackPlus-1.8.6.jar
+        https://cdn.modrinth.com/data/Vebnzrzj/versions/kDV5uNjT/LuckPerms-Bukkit-5.5.95.jar
+        https://cdn.modrinth.com/data/nfGCP9fk/versions/YbFHnngu/item-nbt-api-plugin-2.16.2.jar
+        https://cdn.modrinth.com/data/CJ1sB5q4/versions/ArAMvcKT/Open-inv-1.5.1.jar
+        https://cdn.modrinth.com/data/ijC5dDkD/versions/pUXf1gq6/QuickShop-Hikari-6.2.0.10.jar
+        https://cdn.modrinth.com/data/QwSv27Dm/versions/kqHrTzAc/TradeSystemPlus-1.0.jar
+        https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
     volumes:
       - "./data:/data"
