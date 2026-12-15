@@ -35,7 +35,7 @@ services:
         https://cdn.modrinth.com/data/QwSv27Dm/versions/kqHrTzAc/TradeSystemPlus-1.0.jar
         https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
     volumes:
-      - data:/data
+      - ./mc-data:/data
     stdin_open: true
     tty: true
     restart: unless-stopped
@@ -50,10 +50,7 @@ services:
       REPLACE_ENV_VARIABLES: "true"
     ports:
       - "25565:25577"
-      - "19132:19132"
+      - "19132:19132/udp"
     volumes:
       - ./config.yml:/config/config.yml
-      - proxy-data:/server
-volumes:
-  data: {}
-  proxy-data: {}
+      - ./proxy-data:/server
