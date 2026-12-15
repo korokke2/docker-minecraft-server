@@ -1,5 +1,8 @@
 .vscode
 /data/
+.env
+/mc-data/
+/proxy-data/
 /.idea/
 *.iml
 /gh-md-toc

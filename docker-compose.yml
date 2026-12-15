@@ -5,8 +5,7 @@ services:
     environment:
       EULA: "TRUE"
       TYPE: "CUSTOM"
-      CUSTOM_SERVER: "https://files.hypertention.cn/v1/objects/fa308e56b2d642eb160630e6bf041\
-        69c552f47fa"
+      CUSTOM_SERVER: "https://files.hypertention.cn/v1/objects/fa308e56b2d642eb160630e6bf04169c552f47fa"
       VERSION: "1.21.1"
       ARCLIGHT_TYPE: "fabric"
       MEMORY: "4096M"
@@ -16,9 +15,10 @@ services:
       FORCE_GAMEMODE: "false"
       LEVEL: "world"
       ONLINE_MODE: "false"
+      COPY_CONFIG_DEST: "/data/config"
       REPLACE_ENV_VARIABLES: "true"
       ENV_VARIABLE_PREFIX: "CFG_"
-      CFG_FORWARDING_SECRET: "change-me-to-random-secret"
+      CFG_FORWARDING_SECRET: "${CFG_FORWARDING_SECRET}"
       OPS: |-
         korokke22620
       MODS: |-
@@ -39,7 +39,7 @@ services:
         https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
     volumes:
       - ./mc-data:/data
-      - ./templates/mc:/templates:ro
+      - ./templates/mc:/config:ro
     stdin_open: true
     tty: true
     restart: unless-stopped
@@ -53,9 +53,10 @@ services:
       CFG_MOTD: "Powered by Docker"
       REPLACE_ENV_VARIABLES: "true"
       ENV_VARIABLE_PREFIX: "CFG_"
-      CFG_FORWARDING_SECRET: "change-me-to-random-secret"
+      REPLACE_ENV_SUFFIXES: "yml,yaml,txt,cfg,conf,properties,hjson,json,tml,toml,secret"
+      CFG_FORWARDING_SECRET: "${CFG_FORWARDING_SECRET}"
     ports:
-      - "25565:25577"
+      - "25565:25565"
       - "19132:19132/udp"
     volumes:
       - ./templates/proxy:/config:ro
