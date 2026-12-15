@@ -21,7 +21,6 @@ services:
       CFG_FORWARDING_SECRET: "change-me-to-random-secret"
       OPS: |-
         korokke22620
-        .korokke22620
       MODS: |-
         https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar
         https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar
