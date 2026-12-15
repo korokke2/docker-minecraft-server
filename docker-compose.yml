@@ -1,7 +1,7 @@
 services:
   mc:
     build:
-      context: .
+      context: docker-minecraft-server
     environment:
       EULA: "true"
     ports:
@@ -11,5 +11,20 @@ services:
     stdin_open: true
     tty: true
     restart: unless-stopped
+
+  proxy:
+    build:
+      context: docker-mc-proxy
+    environment:
+      TYPE: "VELOCITY"
+      BUNGEE_JAR_REVISION: "1"                                   
+      CFG_MOTD: Powered by Docker
+      REPLACE_ENV_VARIABLES: "true"
+    ports:
+      - "25565:25577"
+    volumes:
+      - ./config.yml:/config/config.yml
+      - proxy-data:/server
 volumes:
   data: {}
+  proxy-data: {}
