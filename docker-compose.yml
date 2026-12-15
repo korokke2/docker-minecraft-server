@@ -36,6 +36,7 @@ services:
         https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
     volumes:
       - ./mc-data:/data
+      - ./arclight.conf:/data/arclight.conf
     stdin_open: true
     tty: true
     restart: unless-stopped
@@ -53,4 +54,5 @@ services:
       - "19132:19132/udp"
     volumes:
       - ./velocity.toml:/config/velocity.toml
+      - ./forwarding.secret:/config/forwarding.secret
       - ./proxy-data:/server
