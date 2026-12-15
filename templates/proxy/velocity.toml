@@ -1,0 +1,61 @@
+bind = "0.0.0.0:25565"
+motd = "<gray><green>korokke22620<gray> のサーバーへようこそ！"
+show-max-players = 20
+online-mode = true
+player-info-forwarding-mode = "modern"
+config-version = "2.9"
+force-key-authentication = true
+prevent-client-proxy-connections = false
+forwarding-secret-file = "forwarding.secret"
+announce-forge = false
+kick-existing-players = false
+sample-players-in-ping = false
+enable-player-address-logging = true
+
+[query]
+enabled = true
+port = 9898
+
+[forced-hosts]
+
+[packet-limiter]
+interval = 7
+packets-per-second = -1
+bytes-per-second = -1
+decompressed-bytes-per-second = 5242880
+
+[servers]
+lobby = "arclight.exaroton.me:13912"
+main = "mc:25565"
+factions = "127.0.0.1:30067"
+minigames = "127.0.0.1:30068"
+try = ["main"]
+
+[advanced]
+compression-threshold = 256
+compression-level = -1
+login-ratelimit = 3000
+connection-timeout = 5000
+read-timeout = 30000
+haproxy-protocol = false
+tcp-fast-open = false
+bungee-plugin-message-channel = true
+show-ping-requests = false
+failover-on-unexpected-server-disconnect = true
+announce-proxy-commands = true
+log-command-executions = false
+log-player-connections = true
+accepts-transfers = false
+enable-reuse-port = false
+command-rate-limit = 50
+forward-commands-if-rate-limited = true
+kick-after-rate-limited-commands = 0
+tab-complete-rate-limit = 10
+kick-after-rate-limited-tab-completes = 0
+
+[ping-passthrough]
+version = false
+players = false
+description = false
+favicon = false
+modinfo = false
