@@ -15,6 +15,10 @@ services:
       DIFFICULTY: "2"
       FORCE_GAMEMODE: "false"
       LEVEL: "world"
+      ONLINE_MODE: "false"
+      REPLACE_ENV_VARIABLES: "true"
+      ENV_VARIABLE_PREFIX: "CFG_"
+      CFG_FORWARDING_SECRET: "change-me-to-random-secret"
       OPS: |-
         korokke22620
         .korokke22620
@@ -36,7 +40,7 @@ services:
         https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
     volumes:
       - ./mc-data:/data
-      - ./arclight.conf:/data/arclight.conf
+      - ./templates/mc:/templates:ro
     stdin_open: true
     tty: true
     restart: unless-stopped
@@ -46,13 +50,15 @@ services:
       context: docker-mc-proxy
     environment:
       TYPE: "VELOCITY"
-      BUNGEE_JAR_REVISION: "1"                                   
-      CFG_MOTD: Powered by Docker
+      BUNGEE_JAR_REVISION: "1"
+      CFG_MOTD: "Powered by Docker"
       REPLACE_ENV_VARIABLES: "true"
+      ENV_VARIABLE_PREFIX: "CFG_"
+      CFG_FORWARDING_SECRET: "change-me-to-random-secret"
     ports:
       - "25565:25577"
       - "19132:19132/udp"
     volumes:
-      - ./velocity.toml:/config/velocity.toml
-      - ./forwarding.secret:/config/forwarding.secret
+      - ./templates/proxy:/config:ro
       - ./proxy-data:/server
+    restart: unless-stopped
