@@ -56,7 +56,7 @@ services:
       ENV_VARIABLE_PREFIX: "CFG_"
       REPLACE_ENV_SUFFIXES: "yml,yaml,txt,cfg,conf,properties,hjson,json,tml,toml,secret"
       CFG_FORWARDING_SECRET: "${CFG_FORWARDING_SECRET}"
-      PLUGINS: "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity,https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/velocity,https://download.luckperms.net/1683/velocity/LuckPerms-Velocity-5.5.96.jar,https://cdn.modrinth.com/data/P1OZGk5p/versions/pUWEudRB/ViaVersion-5.13.0.jar,https://cdn.modrinth.com/data/NpvuJQoq/versions/LXAcsvtV/ViaBackwards-5.13.0.jar"
+      PLUGINS: "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity,https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/velocity,https://download.luckperms.net/1683/velocity/LuckPerms-Velocity-5.5.96.jar,https://cdn.modrinth.com/data/P1OZGk5p/versions/pUWEudRB/ViaVersion-5.13.0.jar,https://cdn.modrinth.com/data/NpvuJQoq/versions/LXAcsvtV/ViaBackwards-5.13.0.jar,https://github.com/onebeastchris/LuckLink/releases/download/release-4/LuckLink-1.0.1.jar"
     ports:
       - "25565:25565"
       - "19132:19132/udp"
