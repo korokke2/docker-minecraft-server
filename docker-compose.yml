@@ -3,9 +3,37 @@ services:
     build:
       context: docker-minecraft-server
     environment:
-      EULA: "true"
-    ports:
-      - "25565:25565"
+      EULA: "TRUE"
+      TYPE: "CUSTOM"
+      CUSTOM_SERVER: "https://files.hypertention.cn/v1/objects/fa308e56b2d642eb160630e6bf041\
+        69c552f47fa"
+      VERSION: "1.21.1"
+      ARCLIGHT_TYPE: "fabric"
+      MEMORY: "4096M"
+      MAX_PLAYERS: "100"
+      TZ: "Asia/Tokyo"
+      DIFFICULTY: "2"
+      FORCE_GAMEMODE: "false"
+      LEVEL: "world"
+      OPS: |-
+        korokke22620
+        .korokke22620
+      MODS: |-
+        https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar
+        https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar
+        https://cdn.modrinth.com/data/TQTTVgYE/versions/f2mvlGrg/fabric-carpet-1.21-1.4.147%2Bv240613.jar
+        https://cdn.modrinth.com/data/qCvSZ8ra/versions/DsQNSbT9/ServerReplay-1.2.10%2Bmc1.21.1.jar
+      PLUGINS: |-
+        https://cdn.modrinth.com/data/swbUV1cr/versions/nTnTxZjy/bluemap-5.16-spigot.jar
+        https://cdn.modrinth.com/data/fALzjamp/versions/RVFHfo1D/Chunky-Fabric-1.4.23.jar
+        https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
+        https://cdn.modrinth.com/data/XWKWAzd8/versions/XwGZ4WVN/InventoryRollbackPlus-1.8.6.jar
+        https://cdn.modrinth.com/data/Vebnzrzj/versions/kDV5uNjT/LuckPerms-Bukkit-5.5.95.jar
+        https://cdn.modrinth.com/data/nfGCP9fk/versions/YbFHnngu/item-nbt-api-plugin-2.16.2.jar
+        https://cdn.modrinth.com/data/CJ1sB5q4/versions/ArAMvcKT/Open-inv-1.5.1.jar
+        https://cdn.modrinth.com/data/ijC5dDkD/versions/pUXf1gq6/QuickShop-Hikari-6.2.0.10.jar
+        https://cdn.modrinth.com/data/QwSv27Dm/versions/kqHrTzAc/TradeSystemPlus-1.0.jar
+        https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
     volumes:
       - data:/data
     stdin_open: true
@@ -22,6 +50,7 @@ services:
       REPLACE_ENV_VARIABLES: "true"
     ports:
       - "25565:25577"
+      - "19132:19132"
     volumes:
       - ./config.yml:/config/config.yml
       - proxy-data:/server
