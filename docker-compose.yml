@@ -43,6 +43,9 @@ services:
       - ./templates/mc:/config:ro
     stdin_open: true
     tty: true
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
   proxy:
@@ -64,4 +67,20 @@ services:
     volumes:
       - ./templates/proxy:/config:ro
       - ./proxy-data:/server
+    restart: unless-stopped
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
+      MARIADB_DATABASE: "quickshop"
+      MARIADB_USER: "quickshop"
+      MARIADB_PASSWORD: "${DB_PASSWORD}"
+      TZ: "Asia/Tokyo"
+    volumes:
+      - ./db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
