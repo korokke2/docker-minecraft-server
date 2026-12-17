@@ -20,6 +20,7 @@ services:
       REPLACE_ENV_VARIABLES: "true"
       ENV_VARIABLE_PREFIX: "CFG_"
       CFG_FORWARDING_SECRET: "${CFG_FORWARDING_SECRET}"
+      CFG_DB_PASSWORD: "${DB_PASSWORD}"
       OPS: |-
         korokke22620
       MODS: |-
@@ -38,6 +39,8 @@ services:
         https://cdn.modrinth.com/data/ijC5dDkD/versions/pUXf1gq6/QuickShop-Hikari-6.2.0.10.jar
         https://cdn.modrinth.com/data/QwSv27Dm/versions/kqHrTzAc/TradeSystemPlus-1.0.jar
         https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
+    ports:
+      - "8100:8100"
     volumes:
       - ./mc-data:/data
       - ./templates/mc:/config:ro
